@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainly – crack the case of the confusing letter</title>
+<meta name="description" content="Paste or photograph a scary official letter. Plainly turns it into a case file: what it means, how urgent it is, whether it could be a scam, and a ready-to-send reply. Private: runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='4' width='18' height='22' rx='3' fill='%23f5eddc'/%3E%3Cpath d='M7 10h10M7 14h10M7 18h6' stroke='%23241c12' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='21' r='6' fill='none' stroke='%23ffcf4a' stroke-width='3'/%3E%3Cpath d='M25.5 25.5L30 30' stroke='%23ffcf4a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#letter">Skip to the letter box</a>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Plainly home">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="18" height="22" rx="3" fill="#f5eddc"/><path d="M7 10h10M7 14h10M7 18h6" stroke="#241c12" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="21" r="6" fill="none" stroke="#ffcf4a" stroke-width="3"/><path d="M25.5 25.5L30 30" stroke="#ffcf4a" stroke-width="3" stroke-linecap="round"/></svg>
+    <span>Plainly</span>
+  </a>
+  <div class="prefs" role="group" aria-label="Reading preferences">
+    <button type="button" id="sizeDown" aria-label="Smaller text">A−</button>
+    <button type="button" id="sizeUp" aria-label="Larger text">A+</button>
+    <button type="button" id="dysBtn" aria-pressed="false" title="Wider spacing and a clearer font">Easy-read</button>
+    <button type="button" id="contrastBtn" aria-pressed="false">High contrast</button>
+  </div>
+</header>
+
+<main id="top">
+  <section id="intake" class="intake">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Case files for confusing letters</p>
+        <h1>Every scary letter is a <mark>case you can crack</mark>.</h1>
+        <p class="lead">Paste it or snap a photo. Plainly shows what it really asks, how much is at stake, whether it smells like a scam, and drafts your reply. All on your device.</p>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="sheet">
+          <i class="bar w70"></i><i class="bar w90"></i><i class="bar w55"></i>
+          <i class="bar w90 hl"></i><i class="bar w80"></i><i class="bar w40"></i>
+          <i class="bar w90"></i><i class="bar w65 hl2"></i>
+          <span class="mock-stamp">5 days left</span>
+        </div>
+        <div class="sheet back"></div>
+      </div>
+    </div>
+
+    <div class="paper intake-card tape">
+      <div class="seg" role="tablist" aria-label="How do you want to add the letter?">
+        <button type="button" role="tab" id="tabPaste" aria-selected="true" aria-controls="panePaste">Paste text</button>
+        <button type="button" role="tab" id="tabPhoto" aria-selected="false" aria-controls="panePhoto">Photo of a letter</button>
+      </div>
+
+      <div id="panePaste" role="tabpanel" aria-labelledby="tabPaste">
+        <label for="letter" class="sr">Text of your letter</label>
+        <textarea id="letter" rows="9" placeholder="Paste the text of your letter, notice or bill here…" spellcheck="false"></textarea>
+      </div>
+
+      <div id="panePhoto" role="tabpanel" aria-labelledby="tabPhoto" hidden>
+        <label class="drop" id="drop" for="photo">
+          <span class="drop-icon" aria-hidden="true">📷</span>
+          <strong>Take or choose a photo of the letter</strong>
+          <span>You can also drop an image here, or paste one with Ctrl+V.</span>
+        </label>
+        <input type="file" id="photo" accept="image/*" capture="environment" class="sr">
+        <div id="ocrStatus" class="ocr" hidden>
+          <img id="ocrThumb" alt="Your photo" width="64" height="64">
+          <div class="ocr-body"><p id="ocrMsg"></p><div class="bar-track"><i id="ocrBar"></i></div></div>
+        </div>
+        <p class="fine">The text is read on your device. Plainly downloads a text-reading engine once; your picture is never uploaded.</p>
+      </div>
+
+      <div class="row">
+        <button type="button" id="explain" class="btn primary">Open the case file</button>
+        <button type="button" id="clear" class="btn ghost">Clear</button>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+
+      <div class="samples" role="group" aria-label="Open a sample case">
+        <span>No letter handy? Open a sample case:</span>
+        <button type="button" class="chip" data-sample="rent">Eviction warning</button>
+        <button type="button" class="chip" data-sample="benefits">Benefits renewal</button>
+        <button type="button" class="chip" data-sample="medical">Medical statement</button>
+        <button type="button" class="chip scam" data-sample="scam">Suspicious notice</button>
+      </div>
+      <p class="privacy"><span aria-hidden="true">🔒</span> Nothing you paste or photograph is uploaded, logged or saved.</p>
+    </div>
+
+    <ul class="gets" aria-label="What you get for every letter">
+      <li><b>Stakes</b><span>How much is riding on it, and why</span></li>
+      <li><b>Clock</b><span>Every date, plus calendar reminders</span></li>
+      <li><b>Scam check</b><span>Warning signs, spotted for you</span></li>
+      <li><b>Your reply</b><span>A draft to send, already filled in</span></li>
+    </ul>
+  </section>
+
+  <section id="scan" class="scan" hidden aria-live="polite">
+    <div class="paper scan-card">
+      <div class="scanline" aria-hidden="true"></div>
+      <p class="eyebrow dark">Opening a new case…</p>
+      <ul id="scanSteps"></ul>
+    </div>
+  </section>
+
+  <section id="case" hidden tabindex="-1" aria-label="Your case file"></section>
+</main>
+
+<footer>
+  <p><strong>Plainly is a reading aid, not legal, medical or financial advice.</strong> It can miss things or get them wrong, and the scam check cannot prove a letter is real. Always check the original. If a deadline is close, call the sender using a number you look up yourself, or a local legal aid or community help line (in the US, dial 211).</p>
+  <p class="small">Sample letters are fictional. Built for the Code for Change hackathon.</p>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js" charset="utf-8"></script>
+<script src="case.js" charset="utf-8"></script>
+<script src="samples.js" charset="utf-8"></script>
+<script src="app.js" charset="utf-8"></script>
+</body>
+</html>
